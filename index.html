@@ -39,6 +39,7 @@
 
 
     <!-- Custom JS -->
+    <script src="js/analytics.js" defer></script>
     <script src="js/myscript.js" defer></script>
 </head>
 
@@ -49,9 +50,9 @@
         <nav class="navbar">
             <a href="#hero" class="nav-logo">MBR</a>
             <div class="nav-links">
-                <a href="#case-study">Case Studies</a>
-                <a href="#experience">Experience</a>
-                <a href="#contact">Contact</a>
+                <a href="#case-study" onclick="trackEvent('nav_click',{target:'case-study',source:'navbar'})">Case Studies</a>
+                <a href="#experience" onclick="trackEvent('nav_click',{target:'experience',source:'navbar'})">Experience</a>
+                <a href="#contact" onclick="trackEvent('nav_click',{target:'contact',source:'navbar'})">Contact</a>
                 <label class="jargon-toggle-label" title="Simplify technical terms">
                     <input type="checkbox" class="jargon-toggle-input">
                     <span class="jargon-toggle-switch"></span>
@@ -94,9 +95,9 @@
                 <header class="hero-nav">
                     <h1 class="hero-logo"><span>Md </span>Balal<span> Raza</span></h1>
                     <div class="hero-links">
-                        <a href="#case-study">Case Studies</a>
-                        <a href="#experience">Experience</a>
-                        <a href="#contact">Contact</a>
+                        <a href="#case-study" onclick="trackEvent('nav_click',{target:'case-study',source:'hero'})">Case Studies</a>
+                        <a href="#experience" onclick="trackEvent('nav_click',{target:'experience',source:'hero'})">Experience</a>
+                        <a href="#contact" onclick="trackEvent('nav_click',{target:'contact',source:'hero'})">Contact</a>
                         <label class="jargon-toggle-label" title="Simplify technical terms">
                             <input type="checkbox" class="jargon-toggle-input">
                             <span class="jargon-toggle-switch"></span>
@@ -203,7 +204,7 @@
                         <div class="hero-actions-divider"></div>
 
                         <div class="hero-socials">
-                            <a href="tel:+918910966921" class="social-link" title="Phone">
+                            <a href="tel:+918910966921" class="social-link" title="Phone" onclick="trackEvent('social_click',{platform:'phone'})">
                                 <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2"
                                     fill="none" stroke-linecap="round" stroke-linejoin="round">
                                     <path
@@ -211,7 +212,7 @@
                                     </path>
                                 </svg>
                             </a>
-                            <a href="mailto:balal.raza@gmail.com" class="social-link" title="Email">
+                            <a href="mailto:balal.raza@gmail.com" class="social-link" title="Email" onclick="trackEvent('social_click',{platform:'email'})">
                                 <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2"
                                     fill="none" stroke-linecap="round" stroke-linejoin="round">
                                     <path
@@ -221,7 +222,7 @@
                                 </svg>
                             </a>
                             <a href="https://linkedin.com/in/mdBalalRaza" target="_blank" rel="noopener noreferrer"
-                                class="social-link" title="LinkedIn">
+                                class="social-link" title="LinkedIn" onclick="trackEvent('social_click',{platform:'linkedin'})">
                                 <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2"
                                     fill="none" stroke-linecap="round" stroke-linejoin="round">
                                     <path
@@ -232,7 +233,7 @@
                                 </svg>
                             </a>
                             <a href="https://github.com/BalalRaza" target="_blank" rel="noopener noreferrer"
-                                class="social-link" title="GitHub">
+                                class="social-link" title="GitHub" onclick="trackEvent('social_click',{platform:'github'})">
                                 <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2"
                                     fill="none" stroke-linecap="round" stroke-linejoin="round">
                                     <path
@@ -283,7 +284,7 @@
                                 <span class="tool-badge"><span class="jargon-term">Canvas API</span></span>
                                 <span class="tool-badge"><span class="jargon-term">Spatial Vision OCR</span></span>
                             </div>
-                            <a href="solutions/math-tutor/" class="case-study-link">
+                            <a href="solutions/math-tutor/" class="case-study-link" onclick="trackEvent('case_study_click',{study:'math-tutor'})">
                                 Read Technical Breakdown
                                 <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5"
                                     fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -333,7 +334,7 @@
                                 <span class="tool-badge"><span class="jargon-term">Deepgram Flux/Aura-2</span></span>
                                 <span class="tool-badge"><span class="jargon-term">GPT-4o-mini</span></span>
                             </div>
-                            <a href="solutions/voice-bot/" class="case-study-link">
+                            <a href="solutions/voice-bot/" class="case-study-link" onclick="trackEvent('case_study_click',{study:'voice-bot'})">
                                 Read Technical Breakdown
                                 <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5"
                                     fill="none" stroke-linecap="round" stroke-linejoin="round">

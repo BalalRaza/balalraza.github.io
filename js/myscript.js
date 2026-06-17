@@ -27,6 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             applyTheme(newTheme);
             localStorage.setItem('mbr-theme', newTheme);
+            trackEvent('theme_toggle', { to: newTheme });
         });
     });
 
@@ -109,6 +110,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 const group = input.closest('.form-group');
                 group.classList.remove('invalid');
             });
+            input.addEventListener('focus', () => {
+                trackEvent('form_field_focus', { field: input.id.replace('form-', '').replace('contact-', '') });
+            }, { once: true });
         });
 
         // Form Submit
@@ -151,6 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     setTimeout(() => {
                         resetFormLoading();
                         showSuccess();
+                        trackEvent('form_submit_success', { intent: contactIntent, method: 'simulated' });
                     }, 1200);
                     return;
                 }
@@ -187,13 +192,16 @@ document.addEventListener('DOMContentLoaded', () => {
                         resetFormLoading();
                         if (data && data.success) {
                             showSuccess();
+                            trackEvent('form_submit_success', { intent: contactIntent });
                         } else {
+                            trackEvent('form_submit_fail', { error: 'server', detail: data.message || 'unknown' });
                             alert("There was an error sending your message: " + (data.message || "Unknown error"));
                         }
                     })
                     .catch(error => {
                         console.error("Form submission error:", error);
                         resetFormLoading();
+                        trackEvent('form_submit_fail', { error: 'network' });
                         alert("Failed to send message. Please check your internet connection or try again later.");
                     });
             }
@@ -255,14 +263,18 @@ document.addEventListener('DOMContentLoaded', () => {
             const collapsible = btn.closest('.collapsible');
             const isExpanded = collapsible.classList.contains('expanded');
 
+            const timelineItem = collapsible.closest('.timeline-item');
+            const company = timelineItem ? timelineItem.id.replace('experience-', '') : 'unknown';
             if (isExpanded) {
                 collapsible.classList.remove('expanded');
                 btn.textContent = 'Show More';
+                trackEvent('experience_expand', { company, action: 'collapse' });
                 // Scroll back to the top of the timeline item if it goes off-screen
-                collapsible.closest('.timeline-item').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                timelineItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             } else {
                 collapsible.classList.add('expanded');
                 btn.textContent = 'Show Less';
+                trackEvent('experience_expand', { company, action: 'expand' });
             }
         });
     });
@@ -399,6 +411,10 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                     `;
 
+                    card.addEventListener('click', () => {
+                        trackEvent('medium_article_click', { title: post.title.substring(0, 60) });
+                    });
+
                     writingGrid.appendChild(card);
                 });
 
@@ -429,7 +445,9 @@ document.addEventListener('DOMContentLoaded', () => {
         // Handle panel expand/collapse and user interaction flag
         toggleBtn.addEventListener('click', () => {
             dashboard.classList.add('user-interacted');
+            const wasCollapsed = dashboard.classList.contains('collapsed');
             dashboard.classList.toggle('collapsed');
+            trackEvent('telemetry_toggle', { action: wasCollapsed ? 'expand' : 'collapse' });
         });
         
         try {
@@ -580,12 +598,14 @@ document.addEventListener('DOMContentLoaded', () => {
             
             try {
                 // Get the shared extractor instance
+                const modelStart = performance.now();
                 extractor = await getSharedExtractor();
-                
+
                 // UI Feedback: Ready
                 statusBadge.classList.remove('loading');
                 statusBadge.classList.add('ready');
                 if (statusText) statusText.textContent = "AI Search Active";
+                trackEvent('search_model_loaded', { load_time_ms: Math.round(performance.now() - modelStart) });
                 console.log("Transformers.js pipeline initialized successfully in search!");
             } catch (e) {
                 console.error("Failed to load edge AI model in search:", e);
@@ -636,6 +656,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 `;
                 
                 card.addEventListener('click', () => {
+                    trackEvent('search_result_click', {
+                        target_section: match.id,
+                        match_pct: Math.round(match.similarity * 100)
+                    });
                     const targetEl = document.getElementById(match.id);
                     if (targetEl) {
                         // Check if it's in a collapsed work experience card, expand it
@@ -693,7 +717,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 // Filter to reasonable threshold (e.g. similarity > 0.15) to avoid random matches
                 const filteredMatches = matches.filter(m => m.similarity > 0.15).slice(0, 2);
-                
+
+                trackEvent('search_query', {
+                    query_length: queryText.length,
+                    has_results: filteredMatches.length > 0
+                });
+
                 renderResults(filteredMatches);
             } catch (e) {
                 console.error("Semantic search processing error:", e);
@@ -750,9 +779,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     
                     tooltipContainer.classList.add('active');
                     helpBtn.setAttribute('aria-expanded', 'true');
+                    trackEvent('help_tooltip_open', { tooltip: 'search' });
                 }
             });
-            
+
             // Close tooltip on Escape key
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
@@ -761,7 +791,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
         }
-        
+
         // Close dropdown & tooltip when clicking outside
         document.addEventListener('click', (e) => {
             if (!searchInput.contains(e.target) && !resultsContainer.contains(e.target)) {
@@ -817,7 +847,8 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             
             localStorage.setItem('jargonMode', active);
-            
+            trackEvent('jargon_toggle', { state: active ? 'on' : 'off' });
+
             if (active) {
                 document.body.classList.add('jargon-mode-active');
                 // Preload model in background when turned on
@@ -980,8 +1011,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     // Display result if a good match exists (similarity threshold > 0.6)
                     if (bestMatch && bestScore > 0.6) {
                         updateTooltip(bestMatch.technical_term, bestMatch.translation);
+                        trackEvent('jargon_term_click', { term: text, match_score: Math.round(bestScore * 100) });
                     } else {
                         updateTooltip(text, `No simple translation found for this term (Confidence: ${Math.round(bestScore * 100)}%).`);
+                        trackEvent('jargon_term_click', { term: text, match_score: Math.round(bestScore * 100) });
                     }
                     
                 } catch (err) {
@@ -1060,8 +1093,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 const { pipeline, env } = await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.1');
                 env.allowLocalModels = false;
 
+                const classifierStart = performance.now();
                 classifier = await pipeline('zero-shot-classification', 'Xenova/mobilebert-uncased-mnli');
                 console.log("Edge classification pipeline loaded successfully!");
+                trackEvent('classifier_model_loaded', { load_time_ms: Math.round(performance.now() - classifierStart) });
                 updateStatusBadge('ready', 'Intent Filter Active');
 
                 // Once loaded, immediately trigger classification check on existing text
@@ -1124,6 +1159,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     contactIntent = 'generic spam';
                     updateStatusBadge('generic', 'Spam / Irrelevant Detected');
                 }
+                trackEvent('intent_classified', { label: topLabel });
             } catch (e) {
                 console.error("Edge classification processing error:", e);
                 intentBadge.classList.remove('badge-loading');
@@ -1177,9 +1213,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 tooltipContainer.classList.add('active');
                 helpBtn.setAttribute('aria-expanded', 'true');
+                trackEvent('help_tooltip_open', { tooltip: 'contact' });
             }
         });
-        
+
         // Close tooltip on Escape key
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
@@ -1187,7 +1224,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 helpBtn.setAttribute('aria-expanded', 'false');
             }
         });
-        
+
         // Close tooltip when clicking outside
         document.addEventListener('click', (e) => {
             if (!tooltipContainer.contains(e.target) && !helpBtn.contains(e.target)) {
@@ -1196,7 +1233,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     };
-    
+
     initContactHelpTooltip();
 
     // --- Edge AI Features Showcase Guided Tour ---
@@ -1208,6 +1245,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // 1. Search Showcase Tour
         if (btnSearch) {
             btnSearch.addEventListener('click', () => {
+                trackEvent('showcase_click', { feature: 'rag_search' });
                 const searchInput = document.getElementById('semantic-search');
                 const tooltipContainer = document.getElementById('search-tooltip-container');
                 const helpBtn = document.getElementById('search-help-btn');
@@ -1237,6 +1275,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // 2. Jargon Decoder Showcase Tour
         if (btnJargon) {
             btnJargon.addEventListener('click', () => {
+                trackEvent('showcase_click', { feature: 'jargon_decoder' });
                 // Toggles Explain like a Founder on (if not checked)
                 const jargonInputs = document.querySelectorAll('.jargon-toggle-input');
                 const jargonToggles = document.querySelectorAll('.jargon-toggle-label');
@@ -1284,6 +1323,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // 3. Contact Intent B.S. Filter Showcase Tour
         if (btnFilter) {
             btnFilter.addEventListener('click', () => {
+                trackEvent('showcase_click', { feature: 'contact_filter' });
                 const contactSection = document.getElementById('contact');
                 const contactWrapper = document.querySelector('.contact-form-wrapper');
                 const formName = document.getElementById('form-name');
