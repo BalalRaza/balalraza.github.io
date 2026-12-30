@@ -1296,7 +1296,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
                 
                 // Scroll to the first case study card that has jargon terms
-                const caseStudy = document.getElementById('case-study-math-tutor');
+                const caseStudy = document.querySelector('.case-study-card .jargon-term')?.closest('.case-study-card');
                 if (caseStudy) {
                     caseStudy.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     
