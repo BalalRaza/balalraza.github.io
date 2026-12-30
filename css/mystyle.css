@@ -618,7 +618,7 @@ html[data-theme="dark"] .theme-toggle .moon-icon {
 }
 
 .collapsible.expanded .collapsible-content {
-    max-height: 1200px;
+    max-height: 2400px;
     /* large enough to contain all lists */
 }
 
@@ -820,10 +820,13 @@ html[data-theme="dark"] .theme-toggle .moon-icon {
 }
 
 /* Custom left borders for metrics card accents */
-.case-study-card:nth-of-type(1) .case-study-metric-card {
+#case-study-interactions .case-study-metric-card {
+    border-left-color: var(--pastel-orange-text);
+}
+#case-study-math-tutor .case-study-metric-card {
     border-left-color: var(--pastel-indigo-text);
 }
-.case-study-card:nth-of-type(2) .case-study-metric-card {
+#case-study-voice-bot .case-study-metric-card {
     border-left-color: var(--pastel-emerald-text);
 }
 
@@ -996,6 +999,7 @@ html[data-theme="dark"] .theme-toggle .moon-icon {
 }
 
 .subpage-navbar {
+    position: relative;
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-pill);

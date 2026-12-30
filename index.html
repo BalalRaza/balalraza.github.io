@@ -258,6 +258,53 @@
         <section id="case-study" class="section section-bg">
             <div class="container">
                 <h2 class="section-title">Production Case Studies</h2>
+                <div class="case-study-card" id="case-study-interactions">
+                    <div class="case-study-info">
+                        <div>
+                            <div class="case-study-header">
+                                <span class="case-study-label">PRODUCTION CASE STUDY // BUILT AT BHANZU</span>
+                                <span class="case-study-date">May 2026 - Present</span>
+                            </div>
+                            <h3 class="case-study-title">From Paper Notes to an Agent Box</h3>
+                            <p class="case-study-context">
+                                Interactive maths activities used to start with calls and paper notes, and I steered the
+                                AI prompt by prompt. Now an agent box plans, builds and tests each activity from one
+                                request, and people try it, review it and ship it.
+                            </p>
+                        </div>
+                        <div>
+                            <div class="case-study-tags">
+                                <span class="tool-badge">Claude Code</span>
+                                <span class="tool-badge">AI Agents</span>
+                                <span class="tool-badge">AWS</span>
+                                <span class="tool-badge">SQS / S3</span>
+                            </div>
+                            <a href="solutions/interactions/" class="case-study-link" onclick="trackEvent('case_study_click',{study:'interactions'})">
+                                See How It Works
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5"
+                                    fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="case-study-metrics-panel">
+                        <div class="case-study-metric-card">
+                            <span class="metric-value">3 Days &rarr; 11 Hours</span>
+                            <span class="metric-label">Median Feedback to Fix Ready</span>
+                        </div>
+                        <div class="case-study-metric-card">
+                            <span class="metric-value">6 Builds Live</span>
+                            <span class="metric-label">3 New, 3 Extended</span>
+                        </div>
+                        <div class="case-study-metric-card">
+                            <span class="metric-value">13 &rarr; 30 Rules</span>
+                            <span class="metric-label">Rule Book, Oct to Dec 2026</span>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="case-study-card" id="case-study-math-tutor">
                     <div class="case-study-info">
                         <div>
@@ -379,6 +426,12 @@
                     <div class="timeline-body collapsible">
                         <div class="collapsible-content">
                             <ul>
+                                <li><strong>Interactions Agent System (May 2026 - Present)</strong>: Own the system that
+                                    builds interactive maths activities, from hand-steered prompts to an agent box that
+                                    plans, builds and tests from one request. Median time from feedback to a fix ready
+                                    went from about 3 days to about 11 hours. <a
+                                        href="solutions/interactions/"><strong>[Read the Full Engineering Case Study
+                                            &uarr;]</strong></a></li>
                                 <li><strong>AI Smart Tutor (Feb 2026 - Apr 2026)</strong>: Developed a spatial UI-driven
                                     AI tutor that facilitates step-by-step mathematical problem solving. Built a dynamic
                                     scaffolding engine that provides personalized hints, has real-time error correction,

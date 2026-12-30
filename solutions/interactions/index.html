@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3VCF5RE7CC"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-3VCF5RE7CC');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="How building interactive maths activities went from paper notes and hand-steered prompts to an agent box that plans, builds and tests them. A case study by Md Balal Raza.">
+    <title>From Paper Notes to an Agent Box | Md Balal Raza</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Theme Initializer -->
+    <script>
+        (function() {
+            const t = localStorage.getItem('mbr-theme');
+            if (t === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../../css/mystyle.css">
+    <link rel="stylesheet" href="../../css/interactions.css">
+
+    <!-- Custom JS -->
+    <script src="../../js/analytics.js" defer></script>
+    <script src="../../js/myscript.js" defer></script>
+    <script src="../../js/interactions-loop.js" defer></script>
+    <script src="../../js/interactions-intro.js" defer></script>
+    <script src="../../js/interactions-inside.js" defer></script>
+</head>
+
+<body class="subpage-body">
+
+    <!-- Static Navigation -->
+    <header class="subpage-navbar-wrapper">
+        <nav class="navbar subpage-navbar">
+            <a href="../../" class="nav-logo">MBR</a>
+            <div class="nav-links">
+                <a href="../../#case-study">Case Studies</a>
+                <a href="../../#experience">Experience</a>
+                <a href="../../#doctrine">Doctrine</a>
+                <a href="../../#contact">Contact</a>
+            </div>
+            <button class="theme-toggle" aria-label="Toggle theme">
+                <svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+            <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12" class="line-mid"></line>
+                    <line x1="3" y1="6" x2="21" y2="6" class="line-top"></line>
+                    <line x1="3" y1="18" x2="21" y2="18" class="line-bot"></line>
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <main class="container subpage-main ix-main">
+        <div class="back-link-wrapper">
+            <a href="../../" class="back-link">&larr; Back to Home</a>
+        </div>
+
+        <header class="solution-header ix-block">
+            <div class="solution-meta">
+                <span class="solution-label">PRODUCTION CASE STUDY // BUILT AT BHANZU</span>
+                <span class="solution-date">May 2026 - Present</span>
+            </div>
+            <h1 class="solution-title">From paper notes to an agent box</h1>
+            <p class="solution-subtitle">I used to build maths activities by hand. Now I own the system that builds them.</p>
+        </header>
+
+        <section class="ix-block">
+            <h2 class="ix-title">First, what is an interaction?</h2>
+            <p class="ix-lead">Maths books are full of things to do: fold, punch, measure, draw. An interaction puts that activity on screen, so an AI tutor can show it and a student can try it.</p>
+            <div class="ix-acts">
+                <article class="ix-act" data-act="punch">
+                    <h3>Fold and punch</h3>
+                    <span class="ix-where">On paper</span>
+                    <div class="ix-sheet">
+                        <p>Fold a square sheet and punch one hole. What do you see when you open it?</p>
+                        <svg viewBox="0 0 280 130" aria-hidden="true">
+                            <g stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round">
+                                <path d="M30 24 L66 12 V94 L30 110Z" fill="#E7E1D0"/>
+                                <path d="M30 24 L78 34 V120 L30 110Z" fill="#FFFDF5"/>
+                                <ellipse cx="55" cy="66" rx="6" ry="7.5" fill="#6B655B"/>
+                                <path d="M104 66h34m-8-6 8 6-8 6"/>
+                                <rect x="164" y="20" width="92" height="92" stroke-dasharray="5 5"/>
+                            </g>
+                            <text x="210" y="77" text-anchor="middle" font-size="32" fill="currentColor">?</text>
+                        </svg>
+                        <span class="ix-page">Grade 6, page 223</span>
+                    </div>
+                    <svg class="ix-down" viewBox="0 0 20 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 3v17m-6-6 6 6 6-6"/>
+                    </svg>
+                    <span class="ix-where">On screen</span>
+                    <div class="ix-screen">
+                        <div class="ix-play">
+                            <svg class="ix-sheet-hit" viewBox="0 0 280 190" role="img" aria-label="A square sheet, folded down the middle and punched once, opens to show two matching holes.">
+                                <rect class="ix-ghost" x="70" y="25" width="70" height="140"/>
+                                <g>
+                                    <rect class="ix-half" x="140" y="25" width="70" height="140"/>
+                                    <circle class="ix-hole ix-hole-r" cx="176" cy="78" r="9"/>
+                                </g>
+                                <g class="ix-flap">
+                                    <rect class="ix-half" x="70" y="25" width="70" height="140"/>
+                                    <circle class="ix-hole ix-hole-l" cx="104" cy="78" r="9"/>
+                                </g>
+                                <path class="ix-crease" d="M140 18v154"/>
+                            </svg>
+                        </div>
+                        <p class="ix-say" aria-live="polite">One punch, two matching holes.</p>
+                        <button type="button" class="ix-try" hidden>Fold it again</button>
+                    </div>
+                </article>
+                <article class="ix-act" data-act="dots">
+                    <h3>Dot patterns</h3>
+                    <span class="ix-where">On paper</span>
+                    <div class="ix-sheet">
+                        <p>Copy the dots into your notebook. Draw the next picture.</p>
+                        <svg viewBox="0 0 280 130" aria-hidden="true">
+                            <circle cx="16" cy="92" r="5" fill="currentColor"/>
+                            <text x="16.0" y="124" text-anchor="middle" font-size="19" fill="currentColor">1</text>
+                            <circle cx="60" cy="92" r="5" fill="currentColor"/>
+                            <circle cx="60" cy="75" r="5" fill="currentColor"/>
+                            <circle cx="77" cy="92" r="5" fill="currentColor"/>
+                            <circle cx="77" cy="75" r="5" fill="currentColor"/>
+                            <text x="68.5" y="124" text-anchor="middle" font-size="19" fill="currentColor">4</text>
+                            <circle cx="121" cy="92" r="5" fill="currentColor"/>
+                            <circle cx="121" cy="75" r="5" fill="currentColor"/>
+                            <circle cx="121" cy="58" r="5" fill="currentColor"/>
+                            <circle cx="138" cy="92" r="5" fill="currentColor"/>
+                            <circle cx="138" cy="75" r="5" fill="currentColor"/>
+                            <circle cx="138" cy="58" r="5" fill="currentColor"/>
+                            <circle cx="155" cy="92" r="5" fill="currentColor"/>
+                            <circle cx="155" cy="75" r="5" fill="currentColor"/>
+                            <circle cx="155" cy="58" r="5" fill="currentColor"/>
+                            <text x="138.0" y="124" text-anchor="middle" font-size="19" fill="currentColor">9</text>
+                            <rect x="195" y="30" width="72" height="70" stroke="currentColor" stroke-width="1.5" fill="none" stroke-dasharray="5 5"/>
+                            <text x="231" y="76" text-anchor="middle" font-size="32" fill="currentColor">?</text>
+                        </svg>
+                        <span class="ix-page">Grade 6, pages 4 and 5</span>
+                    </div>
+                    <svg class="ix-down" viewBox="0 0 20 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 3v17m-6-6 6 6 6-6"/>
+                    </svg>
+                    <span class="ix-where">On screen</span>
+                    <div class="ix-screen">
+                        <div class="ix-play">
+                            <svg viewBox="0 0 280 190" role="img" aria-label="Square numbers grow by adding a new layer of dots: 1, 4, 9, 16.">
+                                <circle cx="75" cy="160" r="9" class="ix-dot on" data-k="1"/>
+                                <circle cx="75" cy="134" r="9" class="ix-dot on" data-k="2"/>
+                                <circle cx="75" cy="108" r="9" class="ix-dot on" data-k="3"/>
+                                <circle cx="75" cy="82" r="9" class="ix-dot on new" data-k="4"/>
+                                <circle cx="75" cy="56" r="9" class="ix-dot" data-k="5"/>
+                                <circle cx="75" cy="30" r="9" class="ix-dot" data-k="6"/>
+                                <circle cx="101" cy="160" r="9" class="ix-dot on" data-k="2"/>
+                                <circle cx="101" cy="134" r="9" class="ix-dot on" data-k="2"/>
+                                <circle cx="101" cy="108" r="9" class="ix-dot on" data-k="3"/>
+                                <circle cx="101" cy="82" r="9" class="ix-dot on new" data-k="4"/>
+                                <circle cx="101" cy="56" r="9" class="ix-dot" data-k="5"/>
+                                <circle cx="101" cy="30" r="9" class="ix-dot" data-k="6"/>
+                                <circle cx="127" cy="160" r="9" class="ix-dot on" data-k="3"/>
+                                <circle cx="127" cy="134" r="9" class="ix-dot on" data-k="3"/>
+                                <circle cx="127" cy="108" r="9" class="ix-dot on" data-k="3"/>
+                                <circle cx="127" cy="82" r="9" class="ix-dot on new" data-k="4"/>
+                                <circle cx="127" cy="56" r="9" class="ix-dot" data-k="5"/>
+                                <circle cx="127" cy="30" r="9" class="ix-dot" data-k="6"/>
+                                <circle cx="153" cy="160" r="9" class="ix-dot on new" data-k="4"/>
+                                <circle cx="153" cy="134" r="9" class="ix-dot on new" data-k="4"/>
+                                <circle cx="153" cy="108" r="9" class="ix-dot on new" data-k="4"/>
+                                <circle cx="153" cy="82" r="9" class="ix-dot on new" data-k="4"/>
+                                <circle cx="153" cy="56" r="9" class="ix-dot" data-k="5"/>
+                                <circle cx="153" cy="30" r="9" class="ix-dot" data-k="6"/>
+                                <circle cx="179" cy="160" r="9" class="ix-dot" data-k="5"/>
+                                <circle cx="179" cy="134" r="9" class="ix-dot" data-k="5"/>
+                                <circle cx="179" cy="108" r="9" class="ix-dot" data-k="5"/>
+                                <circle cx="179" cy="82" r="9" class="ix-dot" data-k="5"/>
+                                <circle cx="179" cy="56" r="9" class="ix-dot" data-k="5"/>
+                                <circle cx="179" cy="30" r="9" class="ix-dot" data-k="6"/>
+                                <circle cx="205" cy="160" r="9" class="ix-dot" data-k="6"/>
+                                <circle cx="205" cy="134" r="9" class="ix-dot" data-k="6"/>
+                                <circle cx="205" cy="108" r="9" class="ix-dot" data-k="6"/>
+                                <circle cx="205" cy="82" r="9" class="ix-dot" data-k="6"/>
+                                <circle cx="205" cy="56" r="9" class="ix-dot" data-k="6"/>
+                                <circle cx="205" cy="30" r="9" class="ix-dot" data-k="6"/>
+                            </svg>
+                        </div>
+                        <p class="ix-say" aria-live="polite">9 + 7 = 16, a 4 × 4 square.</p>
+                        <button type="button" class="ix-try" hidden>Add 9 more</button>
+                    </div>
+                </article>
+                <article class="ix-act" data-act="ruler">
+                    <h3>Pencil on a ruler</h3>
+                    <span class="ix-where">On paper</span>
+                    <div class="ix-sheet">
+                        <p>Read the ruler. How long is the pencil?</p>
+                        <svg viewBox="0 0 280 130" aria-hidden="true">
+                            <rect x="6" y="72" width="268" height="42" fill="#EFE3B8" stroke="currentColor" stroke-width="1.2"/>
+                            <path d="M15 72v16" stroke="currentColor" stroke-width="1.3"/>
+                            <path d="M20 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M25 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M30 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M35 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M40 72v11" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M45 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M50 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M55 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M60 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M65 72v16" stroke="currentColor" stroke-width="1.3"/>
+                            <path d="M70 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M75 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M80 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M85 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M90 72v11" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M95 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M100 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M105 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M110 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M115 72v16" stroke="currentColor" stroke-width="1.3"/>
+                            <path d="M120 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M125 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M130 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M135 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M140 72v11" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M145 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M150 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M155 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M160 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M165 72v16" stroke="currentColor" stroke-width="1.3"/>
+                            <path d="M170 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M175 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M180 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M185 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M190 72v11" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M195 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M200 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M205 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M210 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M215 72v16" stroke="currentColor" stroke-width="1.3"/>
+                            <path d="M220 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M225 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M230 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M235 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M240 72v11" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M245 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M250 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M255 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M260 72v7" stroke="currentColor" stroke-width="0.8"/>
+                            <path d="M265 72v16" stroke="currentColor" stroke-width="1.3"/>
+                            <text x="15" y="108" text-anchor="middle" font-size="19" fill="currentColor">0</text>
+                            <text x="65" y="108" text-anchor="middle" font-size="19" fill="currentColor">1</text>
+                            <text x="115" y="108" text-anchor="middle" font-size="19" fill="currentColor">2</text>
+                            <text x="165" y="108" text-anchor="middle" font-size="19" fill="currentColor">3</text>
+                            <text x="215" y="108" text-anchor="middle" font-size="19" fill="currentColor">4</text>
+                            <text x="265" y="108" text-anchor="middle" font-size="19" fill="currentColor">5</text>
+                            <g stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
+                                <path d="M15 42h132v20h-132z" fill="#E8B84A"/>
+                                <path d="M147 42l38 10-38 10z" fill="#F6E3BD"/>
+                                <path d="M174 49l11 3-11 3z" fill="currentColor"/>
+                            </g>
+                        </svg>
+                        <span class="ix-page">Grade 7, page 48</span>
+                    </div>
+                    <svg class="ix-down" viewBox="0 0 20 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 3v17m-6-6 6 6 6-6"/>
+                    </svg>
+                    <span class="ix-where">On screen</span>
+                    <div class="ix-screen">
+                        <div class="ix-play ix-hit">
+                            <svg viewBox="0 0 280 190" role="img" aria-label="A ruler zoomed in between 3 and 4 centimetres, with a pencil ending at 3.4.">
+                                <rect x="0" y="84" width="280" height="52" fill="#F2D675"/>
+                                <path d="M20 84v26" stroke="#4A3B12" stroke-width="2"/>
+                                <path d="M44 84v13" stroke="#4A3B12" stroke-width="1.4"/>
+                                <path d="M68 84v13" stroke="#4A3B12" stroke-width="1.4"/>
+                                <path d="M92 84v13" stroke="#4A3B12" stroke-width="1.4"/>
+                                <path d="M116 84v13" stroke="#4A3B12" stroke-width="1.4"/>
+                                <path d="M140 84v20" stroke="#4A3B12" stroke-width="1.4"/>
+                                <path d="M164 84v13" stroke="#4A3B12" stroke-width="1.4"/>
+                                <path d="M188 84v13" stroke="#4A3B12" stroke-width="1.4"/>
+                                <path d="M212 84v13" stroke="#4A3B12" stroke-width="1.4"/>
+                                <path d="M236 84v13" stroke="#4A3B12" stroke-width="1.4"/>
+                                <path d="M260 84v26" stroke="#4A3B12" stroke-width="2"/>
+                                <text x="20" y="128" text-anchor="middle" font-size="16" font-weight="600" fill="#4A3B12">3</text>
+                                <text x="260" y="128" text-anchor="middle" font-size="16" font-weight="600" fill="#4A3B12">4</text>
+                                <g class="ix-pencil">
+                                    <path d="M-300 44h374v30h-374z" fill="#F59E0B"/>
+                                    <path d="M74 44l42 15-42 15z" fill="#FDE3BF"/>
+                                    <path d="M103 54.4l13 4.6-13 4.6z" fill="#78716C"/>
+                                </g>
+                                <line class="ix-line" x1="116" x2="116" y1="30" y2="160"/>
+                            </svg>
+                            <input class="ix-slide" type="range" min="3" max="4" step="0.1" value="3.4" aria-label="Length of the pencil in centimetres" disabled>
+                        </div>
+                        <p class="ix-say" aria-live="polite">Yes, it is 3.4 cm long.</p>
+                        <button type="button" class="ix-try" hidden>New pencil</button>
+                    </div>
+                </article>
+            </div>
+            <p class="ix-credit">Based on activities in Ganita Prakash, the NCERT maths textbooks for Grades 6 and 7. All pictures here are redrawn, and the screens are small versions made for this page.</p>
+            <p class="ix-bridge">Every interaction has to be planned, built and tested. This is the story of how that work changed.</p>
+        </section>
+
+        <section class="ix-block">
+            <h2 class="ix-title">From feedback to a fix ready</h2>
+            <div class="ix-card ix-reveal">
+                <div class="ix-bars">
+                    <div class="ix-bar-row">
+                        <div class="ix-bar-head">
+                            <span class="ix-bar-label"><i class="ix-mark ix-man"></i>Fixed by developers</span>
+                            <span class="ix-bar-value">about 3 days</span>
+                        </div>
+                        <div class="ix-bar ix-man" aria-hidden="true"></div>
+                    </div>
+                    <div class="ix-bar-row">
+                        <div class="ix-bar-head">
+                            <span class="ix-bar-label"><i class="ix-mark ix-ai"></i>Fixed by the agent box</span>
+                            <span class="ix-bar-value">about 11 hours</span>
+                        </div>
+                        <div class="ix-bar ix-ai" aria-hidden="true"></div>
+                    </div>
+                </div>
+                <p class="ix-note">Medians: 14 developer rounds (19 Oct to 14 Nov 2026) and 11 agent box rounds (17 to 25 Nov 2026). Developer rounds were often larger, so the box is not the only reason for the gap.</p>
+            </div>
+        </section>
+
+        <section class="ix-block">
+            <h2 class="ix-title">Step by step, AI took over the work</h2>
+            <p class="ix-lead">The loop stayed the same. Who does each step changed.</p>
+            <p class="lp-summary">Six steps: ask, plan, build, test, try, ship. If changes are needed after try, the work goes back to plan. In May 2026 people did every step. In June AI took over building, in August planning, and in November testing. People still ask, try and ship.</p>
+            <noscript>
+                <style>
+                    .lp-summary { position: static; width: auto; height: auto; max-width: 640px; margin: 0 auto; clip-path: none; white-space: normal; text-align: center; }
+                </style>
+            </noscript>
+            <div class="lp" id="lp" hidden>
+                <div class="lp-stages" id="lp-stages" role="group" aria-label="Stages"></div>
+                <div class="lp-board" id="lp-board"></div>
+                <div class="lp-foot">
+                    <div><span class="lp-key"><i></i>Person</span><span class="lp-key lp-ai"><i></i>AI agent</span></div>
+                    <button type="button" class="lp-replay" id="lp-replay">Replay</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="ix-block">
+            <h2 class="ix-title">One real run: a number line becomes a ruler</h2>
+            <figure class="ix-figure ix-reveal">
+                <div class="ix-frame">
+                    <img src="../../img/interactions/number-line.webp" width="1830" height="420" alt="">
+                    <img class="ix-ruler" src="../../img/interactions/ruler.webp" width="1830" height="420" alt="A maths activity: a pencil measured on a ruler, ending at 7.3.">
+                </div>
+                <figcaption>One activity the system extended: a number line that became a ruler.</figcaption>
+            </figure>
+            <div class="ix-card">
+                <div class="ix-run">
+                    <figure class="ix-quote">
+                        <blockquote>&ldquo;don't change anything existing; just add on.&rdquo;</blockquote>
+                        <figcaption>Curriculum team, 9 Dec 2026</figcaption>
+                    </figure>
+                    <p class="ix-text">The agent box had a first build ready about 6 hours after the request.</p>
+                    <div class="ix-timebar" aria-hidden="true">
+                        <span style="--min:34"></span>
+                        <span style="--min:12"></span>
+                        <span style="--min:170">2 h 50 min</span>
+                        <span style="--min:135">2 h 15 min</span>
+                        <span style="--min:13"></span>
+                    </div>
+                    <ul class="ix-legend">
+                        <li>Understand <b>34 min</b></li>
+                        <li>Plan <b>12 min</b></li>
+                        <li>Build <b>2 h 50 min</b></li>
+                        <li>Play-test <b>2 h 15 min</b></li>
+                        <li>Final checks <b>13 min</b></li>
+                    </ul>
+                </div>
+                <ol class="ix-miles">
+                    <li><b>9 Dec</b><span>Asked, first build the same day</span></li>
+                    <li><b>About 2 days later</b><span>The team could try it</span></li>
+                    <li><b>5 rounds</b><span>Feedback and fixes</span></li>
+                    <li><b>20 Dec</b><span>Team signed off</span></li>
+                    <li><b>23 Dec</b><span>Live for students</span></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="ix-block">
+            <h2 class="ix-title">What stays human</h2>
+            <p class="ix-lead">The agent box is not allowed to approve, merge or release its own work.</p>
+            <div class="ix-pair">
+                <div class="ix-card ix-side ix-man">
+                    <h3><i class="ix-mark ix-man"></i>People</h3>
+                    <ul>
+                        <li>Ask for the activity</li>
+                        <li>Try it and sign it off</li>
+                        <li>Review and merge the code</li>
+                        <li>Release it to students</li>
+                    </ul>
+                </div>
+                <div class="ix-card ix-side ix-ai">
+                    <h3><i class="ix-mark ix-ai"></i>Agent box</h3>
+                    <ul>
+                        <li>Plans the work</li>
+                        <li>Builds the activity and a demo lesson</li>
+                        <li>Plays it like a student and fixes what breaks</li>
+                        <li>Opens a pull request</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="ix-after">If a build touches protected shared files, it stops and waits for a person before opening a pull request.</p>
+        </section>
+
+        <section class="ix-block">
+            <h2 class="ix-title">It learns from its mistakes</h2>
+            <div class="ix-card ix-learn">
+                <ol class="ix-flow">
+                    <li>Something goes wrong</li>
+                    <li class="ix-ai">The system suggests a rule</li>
+                    <li class="ix-man">A person approves it</li>
+                </ol>
+                <div class="ix-rules ix-reveal">
+                    <div class="ix-squares" aria-hidden="true">
+                    <i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i>
+                    <i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i class="ix-new" style="--i:13"></i><i class="ix-new" style="--i:14"></i><i class="ix-new" style="--i:15"></i><i class="ix-new" style="--i:16"></i><i class="ix-new" style="--i:17"></i><i class="ix-new" style="--i:18"></i><i class="ix-new" style="--i:19"></i>
+                    <i class="ix-new" style="--i:20"></i><i class="ix-new" style="--i:21"></i><i class="ix-new" style="--i:22"></i><i class="ix-new" style="--i:23"></i><i class="ix-new" style="--i:24"></i><i class="ix-new" style="--i:25"></i><i class="ix-new" style="--i:26"></i><i class="ix-new" style="--i:27"></i><i class="ix-new" style="--i:28"></i><i class="ix-new" style="--i:29"></i>
+                    </div>
+                    <ul class="ix-counts">
+                        <li><i></i>13 rules in October 2026</li>
+                        <li class="ix-new"><i></i>30 rules in December 2026</li>
+                    </ul>
+                </div>
+                <div class="ix-examples">
+                    <p class="ix-small">Two of the rules, in short</p>
+                    <ul>
+                        <li>Do exactly what was asked. No extras.</li>
+                        <li>Check your own work before saying it is done.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="ix-block ix-inside">
+            <h2 class="ix-title">Look inside</h2>
+            <p class="ix-lead">How a request travels, which agents work on it, and what the agent box does.</p>
+            <details class="ix-details" open>
+                <summary>Follow one request, start to finish</summary>
+                <div class="ix-details-body">
+                    <p class="ix-text"><span hidden>Press the buttons to move a request along. </span>This is a simple mock-up, and nothing you type is sent.</p>
+                    <ol class="ix-rail" aria-label="Stages of a request">
+                        <li><button type="button" data-go="ask" disabled><i class="ix-mark ix-man"></i>Ask</button></li>
+                        <li><button type="button" data-go="build" disabled><i class="ix-mark ix-ai"></i>Build</button></li>
+                        <li><button type="button" data-go="try" disabled><i class="ix-mark ix-man"></i>Try</button></li>
+                        <li><button type="button" data-go="fix" disabled><i class="ix-mark ix-ai"></i>Fix</button></li>
+                        <li><button type="button" data-go="ship" disabled><i class="ix-mark ix-man"></i>Ship</button></li>
+                    </ol>
+                    <div class="ix-tk">
+                        <div class="ix-tk-top" aria-hidden="true"><i></i><i></i><i></i><span>Requests</span></div>
+                        <div class="ix-tk-list">
+                            <div class="ix-tk-row ix-tk-mine"><b class="ix-tk-name">Ruler</b><span class="ix-pill" role="status">Draft</span></div>
+                            <div class="ix-tk-row" aria-hidden="true"><span class="ix-ph" style="--w:62%"></span><span class="ix-ph ix-ph-pill"></span></div>
+                            <div class="ix-tk-row" aria-hidden="true"><span class="ix-ph" style="--w:44%"></span><span class="ix-ph ix-ph-pill"></span></div>
+                            <div class="ix-tk-row" aria-hidden="true"><span class="ix-ph" style="--w:70%"></span><span class="ix-ph ix-ph-pill"></span></div>
+                            <div class="ix-tk-row" aria-hidden="true"><span class="ix-ph" style="--w:52%"></span><span class="ix-ph ix-ph-pill"></span></div>
+                            <div class="ix-tk-row" aria-hidden="true"><span class="ix-ph" style="--w:38%"></span><span class="ix-ph ix-ph-pill"></span></div>
+                        </div>
+                        <div class="ix-tk-panels">
+
+                            <section class="ix-panel" data-panel="ask">
+                                <h3 tabindex="-1">New request</h3>
+                                <p class="ix-turn"><i class="ix-mark ix-man"></i>The curriculum team asks</p>
+                                <div class="ix-fields">
+                                    <label class="ix-field"><span>Name</span><input type="text" id="ix-name" value="Ruler" maxlength="24" autocomplete="off"></label>
+                                    <fieldset class="ix-field ix-kind"><legend>Type</legend>
+                                        <label><input type="radio" name="ix-kind" value="new">New</label>
+                                        <label><input type="radio" name="ix-kind" value="extend" checked>Extends an existing one</label>
+                                    </fieldset>
+                                </div>
+                                <label class="ix-field"><span>What should it do?</span><textarea rows="4" maxlength="300">Turn the number line into a ruler. Keep existing lessons the same.</textarea></label>
+                                <div class="ix-field"><span>Attachments</span><div class="ix-files"><span>sketch.pdf</span><span>ruler.png</span><button type="button" id="ix-add" hidden>+ Add file</button></div></div>
+                                <button type="button" class="ix-next" data-go="build" hidden>Submit</button>
+                            </section>
+
+                            <section class="ix-panel" data-panel="build">
+                                <h3 tabindex="-1">The first build</h3>
+                                <p class="ix-turn"><i class="ix-mark ix-ai"></i>The agent box builds</p>
+                                <p>Submitting wakes the agent box. It works through 12 steps, and 3 of them end at a gate.</p>
+                                <div class="ix-segments" aria-hidden="true"><i></i><i></i><i></i><i class=ix-gated></i><i></i><i></i><i></i><i class=ix-gated></i><i class=ix-gated></i><i></i><i></i><i></i></div>
+                                <p class="ix-step-now">All 12 steps done. A pull request is open.</p>
+                                <button type="button" class="ix-next" data-go="try" hidden>Try the build</button>
+                            </section>
+
+                            <section class="ix-panel" data-panel="try">
+                                <h3 tabindex="-1">Feedback, round 1</h3>
+                                <p class="ix-turn"><i class="ix-mark ix-man"></i>The curriculum team tries it</p>
+                                <p>They play it in a preview and write down what to change. Points collect in a round until it is sent.</p>
+                                <ul class="ix-points">
+                                    <li data-point="1"><b>Point 1</b><span class="ix-ph" style="--w:90%"></span><span class="ix-shot" aria-hidden="true"></span></li>
+                                    <li data-point="2"><b>Point 2</b><span class="ix-ph" style="--w:64%"></span><span class="ix-shot" aria-hidden="true"></span></li>
+                                    <li data-point="3"><b>Point 3</b><span class="ix-ph" style="--w:78%"></span><span class="ix-shot" aria-hidden="true"></span></li>
+                                </ul>
+                                <button type="button" class="ix-next" data-go="fix" hidden>Send round 1</button>
+                            </section>
+
+                            <section class="ix-panel" data-panel="fix">
+                                <h3 tabindex="-1">Fixing round <span class="ix-round">1</span></h3>
+                                <p class="ix-turn"><i class="ix-mark ix-ai"></i>The agent box fixes</p>
+                                <p>It plans and fixes every point, tests the result and updates the same pull request. Anything it can't settle comes back as a question.</p>
+                                <ul class="ix-points ix-fixing">
+                                    <li data-point="1"><b>Point 1</b><span class="ix-ph" style="--w:90%"></span><span class="ix-tick">Done</span></li>
+                                    <li data-point="2"><b>Point 2</b><span class="ix-ph" style="--w:64%"></span><span class="ix-tick">Done</span></li>
+                                    <li data-point="3"><b>Point 3</b><span class="ix-ph" style="--w:78%"></span><span class="ix-tick">Done</span></li>
+                                </ul>
+                                <button type="button" class="ix-next" data-go="check" hidden>Check the fixes</button>
+                            </section>
+
+                            <section class="ix-panel" data-panel="check">
+                                <h3 tabindex="-1">Checking round <span class="ix-round">1</span></h3>
+                                <p class="ix-turn"><i class="ix-mark ix-man"></i>The curriculum team checks</p>
+                                <p>Each point is marked fixed or not. What is not fixed goes into the next round.</p>
+                                <ul class="ix-points ix-checking">
+                                    <li data-point="1"><b>Point 1</b><span class="ix-ph" style="--w:90%"></span><span class="ix-verdict" role="group" aria-label="Point 1"><button type="button" data-fixed="yes" disabled>Fixed</button><button type="button" data-fixed="no" disabled>Not fixed</button></span></li>
+                                    <li data-point="2"><b>Point 2</b><span class="ix-ph" style="--w:64%"></span><span class="ix-verdict" role="group" aria-label="Point 2"><button type="button" data-fixed="yes" disabled>Fixed</button><button type="button" data-fixed="no" disabled>Not fixed</button></span></li>
+                                    <li data-point="3"><b>Point 3</b><span class="ix-ph" style="--w:78%"></span><span class="ix-verdict" role="group" aria-label="Point 3"><button type="button" data-fixed="yes" disabled>Fixed</button><button type="button" data-fixed="no" disabled>Not fixed</button></span></li>
+                                </ul>
+                                <button type="button" class="ix-next" data-go="after-check" hidden>Send round 2</button>
+                            </section>
+
+                            <section class="ix-panel" data-panel="ship">
+                                <h3 tabindex="-1">Signed off</h3>
+                                <p class="ix-turn"><i class="ix-mark ix-man"></i>People release it</p>
+                                <ol class="ix-ship">
+                                    <li><i class="ix-mark ix-man"></i>The curriculum team signs it off</li>
+                                    <li><i class="ix-mark ix-ai"></i>The agent box writes the docs</li>
+                                    <li><i class="ix-mark ix-man"></i>A developer reviews and merges</li>
+                                    <li><i class="ix-mark ix-man"></i>A person releases it to students</li>
+                                </ol>
+                                <button type="button" class="ix-next" data-go="ask" hidden>Start again</button>
+                            </section>
+
+                        </div>
+                    </div>
+                </div>
+            </details>
+            <details class="ix-details">
+                <summary>The agents and the 12 steps</summary>
+                <div class="ix-details-body">
+                    <p class="ix-text">Eleven roles, each with a clear job.<span hidden> Pick one to see what it does and where it works.</span></p>
+                    <ul class="ix-cards" aria-live="polite">
+                        <li data-card="orch"><b>Orchestrator</b><span class="ix-model">Opus</span><p>Runs the 12 steps in order and writes the plan. It never builds or reviews.</p></li>
+                        <li data-card="spec"><b>Spec writer</b><span class="ix-model">Opus</span><p>Turns the request, its files and the book pages into a clear spec.</p></li>
+                        <li data-card="curr"><b>Curriculum reviewer</b><span class="ix-model">Opus</span><p>Asks if a child would really learn from it. Checks the spec, the plan, the lesson, and then the lesson being played.</p></li>
+                        <li data-card="feas"><b>Feasibility reviewer</b><span class="ix-model">Opus</span><p>Checks that the spec can be built and will run well on phones.</p></li>
+                        <li data-card="build"><b>Builders</b><span class="ix-model">Opus</span><p>Write the code and the demo lesson, up to 4 side by side. They also fix what the checks find.</p></li>
+                        <li data-card="rules"><b>Rules checker</b><span class="ix-model">Sonnet</span><p>Reads the new code against the house rules, such as touch support and phone layout. It reports and never fixes.</p></li>
+                        <li data-card="guard"><b>Shared code guard</b><span class="ix-model">Sonnet</span><p>Protects the files other activities depend on. If it puts a change on hold, even the architect cannot approve it.</p></li>
+                        <li data-card="student"><b>Student</b><span class="ix-model">Sonnet</span><p>Plays the demo lesson like a child in that grade, and says honestly what was boring or confusing.</p></li>
+                        <li data-card="commit"><b>Committer</b><span class="ix-model">Sonnet</span><p>Saves the finished work as clear commits. It never changes a file.</p></li>
+                        <li data-card="review"><b>Review team</b><span class="ix-model">Opus and Sonnet</span><p>Checks the code and plays the result at phone and tablet sizes. A separate agent double-checks every finding.</p></li>
+                        <li data-card="arch"><b>Architect</b><span class="ix-model">Fable</span><p>Decides at the 3 gates: go ahead, redo or stop. Also helps when a run is stuck. It can read, but not write.</p></li>
+                    </ul>
+                    <ol class="ix-phases">
+                        <li><div class="ix-phase"><b>Understand</b><span>Steps 1 to 3: intake, spec, reviews</span></div><div><ol class="ix-chain"><li><button type="button" class="ix-chip" data-agent="orch" disabled>Orchestrator</button></li><li><button type="button" class="ix-chip" data-agent="spec" disabled>Spec writer</button></li><li><div class="ix-both"><span>At the same time</span><div><button type="button" class="ix-chip" data-agent="curr" disabled>Curriculum reviewer</button><button type="button" class="ix-chip" data-agent="feas" disabled>Feasibility reviewer</button></div></div></li></ol></div></li>
+                        <li><div class="ix-phase"><b>Plan</b><span>Step 4</span></div><div><ol class="ix-chain"><li><button type="button" class="ix-chip" data-agent="orch" disabled>Orchestrator</button></li><li><button type="button" class="ix-chip" data-agent="curr" disabled>Curriculum reviewer</button></li><li><button type="button" class="ix-chip" data-agent="guard" disabled>Shared code guard</button></li><li><div class="ix-gatebox"><span>Gate 1</span><button type="button" class="ix-chip" data-agent="arch" disabled>Architect</button></div></li></ol><p>Not good enough? The plan is redone, at most twice.</p></div></li>
+                        <li><div class="ix-phase"><b>Build</b><span>Steps 5 and 6: build, demo lesson</span></div><div><ol class="ix-chain"><li><button type="button" class="ix-chip" data-agent="build" disabled>Builders</button></li><li><button type="button" class="ix-chip" data-agent="rules" disabled>Rules checker</button></li><li><button type="button" class="ix-chip" data-agent="guard" disabled>Shared code guard</button></li><li><button type="button" class="ix-chip" data-agent="curr" disabled>Curriculum reviewer</button></li></ol></div></li>
+                        <li><div class="ix-phase"><b>Play-test</b><span>Steps 7 and 8: play and fix, student check</span></div><div><ol class="ix-chain"><li><button type="button" class="ix-chip" data-agent="curr" disabled>Curriculum reviewer</button></li><li><button type="button" class="ix-chip" data-agent="build" disabled>Builders</button></li><li><button type="button" class="ix-chip" data-agent="student" disabled>Student</button></li><li><div class="ix-gatebox"><span>Gate 2</span><button type="button" class="ix-chip" data-agent="arch" disabled>Architect</button></div></li></ol><p>Playing and fixing repeats at most twice before the student plays.</p></div></li>
+                        <li><div class="ix-phase"><b>Final checks</b><span>Steps 9 to 12: shared code check, commit, lessons learned, pull request</span></div><div><ol class="ix-chain"><li><div class="ix-both"><span>At the same time</span><div><button type="button" class="ix-chip" data-agent="rules" disabled>Rules checker</button><button type="button" class="ix-chip" data-agent="guard" disabled>Shared code guard</button></div></div></li><li><div class="ix-gatebox"><span>Gate 3</span><button type="button" class="ix-chip" data-agent="arch" disabled>Architect</button></div></li><li><button type="button" class="ix-chip" data-agent="commit" disabled>Committer</button></li><li><button type="button" class="ix-chip" data-agent="orch" disabled>Orchestrator</button></li><li><button type="button" class="ix-chip" data-agent="review" disabled>Review team</button></li></ol><p>Nothing is committed before gate 3. The work ends in a pull request for people to review.</p></div></li>
+                    </ol>
+                    <p class="ix-text ix-after-map">On the agent box, the architect decides at every gate. On a laptop, a person does. Extending an existing activity adds one step first: checking what it does today.</p>
+                </div>
+            </details>
+            <details class="ix-details">
+                <summary>Inside the agent box</summary>
+                <div class="ix-details-body">
+                    <p class="ix-text">The agent box is a pair of cloud machines on AWS. Each job is a Claude Code run with nobody at the keyboard. The jobs below are examples.</p>
+                    <div class="ix-bx-foot" hidden><p class="ix-bx-say" aria-live="polite">Box 1 has two jobs running. What if it stops?</p><button type="button" class="ix-next" id="ix-bx-go">Switch off box 1</button></div>
+                    <div class="ix-bx" data-state="on">
+                        <section class="ix-bx-queue"><h3>Queue <span>SQS</span></h3>
+                            <p>One job at a time for each activity.</p>
+                            <ul class="ix-jobs"><li class="ix-free ix-empty">Nothing waiting</li><li class="ix-back"><b>Ruler</b><span>Build</span></li><li class="ix-back"><b>Dot plot</b><span>Round 1</span></li></ul></section>
+                        <section class="ix-bx-one"><h3>Box 1 <span class="ix-power">On</span></h3>
+                            <ul class="ix-jobs"><li data-run="ruler"><b>Ruler</b><span>Build</span><i class="ix-prog"><i style="--p:0.62"></i></i></li><li data-run="dots"><b>Dot plot</b><span>Round 1</span><i class="ix-prog"><i style="--p:0.4"></i></i></li><li class="ix-free">Free</li></ul></section>
+                        <section class="ix-bx-two"><h3>Box 2 <span class="ix-power">On</span></h3>
+                            <ul class="ix-jobs"><li data-run="bars"><b>Bar graph</b><span>Build</span><i class="ix-prog"><i style="--p:0.3"></i></i></li><li class="ix-free ix-slot">Free</li><li class="ix-free ix-slot">Free</li><li data-run="ruler2"><b>Ruler</b><span>Build</span><i class="ix-prog"><i style="--p:0.55"></i></i></li><li data-run="dots2"><b>Dot plot</b><span>Round 1</span><i class="ix-prog"><i style="--p:0.35"></i></i></li></ul></section>
+                        <section class="ix-bx-out"><h3>Results</h3>
+                            <ul class="ix-jobs"><li><b>Pull request</b><span>GitHub</span></li><li><b>Note for the team</b><span>Tracker</span></li></ul></section>
+                        <section class="ix-bx-save"><h3>Saved progress <span>S3</span></h3><p>Every job is saved every 5 minutes, so any box can carry it on.</p></section>
+                    </div>
+                    <ul class="ix-facts">
+                        <li>A box runs up to 3 jobs at once, each in its own copy of the code.</li>
+                        <li>If a box stops, its jobs are back in the queue in about 15 minutes.</li>
+                        <li>After 30 idle minutes, a box turns itself off.</li>
+                    </ul>
+                </div>
+            </details>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>Md Balal Raza &copy; 2026. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

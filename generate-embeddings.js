@@ -14,6 +14,11 @@ const sections = [
         content: "Product-Minded Software Engineer specialized in AI integrations and high-performance backend pipelines. I design resilient, multi-model architectures that solve real-world operational bottlenecks and scale with strict unit economics. Engineering, product, AI."
     },
     {
+        id: "case-study-interactions",
+        title: "Interactions Agent System (Paper Notes to Agent Box)",
+        content: "An interaction puts a maths textbook activity on screen, so an AI tutor can show it and a student can try it. Interactive maths activities used to start with calls and paper notes, with the AI steered prompt by prompt. Now an agent box plans, builds and tests each activity from one request, and people try it, review it and ship it. Built with Claude Code and AI agents on AWS, using SQS and S3. Median time from feedback to a fix ready went from about 3 days to about 11 hours. 6 builds live: 3 new, 3 extended. The rule book grew from 13 rules in October 2026 to 30 rules in December 2026."
+    },
+    {
         id: "case-study-math-tutor",
         title: "AI Math Tutor (Guided Doubt Solving)",
         content: "Designed and built an AI Math Tutor utilizing Gemini 3.1 Pro and Flash, delivering guided doubt scaffolding. The interface offers interactive question selection or math worksheet image upload (OCR). While students work, the AI provides real-time guidance and highlights mistakes visually by drawing red circles around incorrect parts of equations, mimicking a human tutor. Achieved 92% self-solved rate, <1.2s ink sync latency, and ~65% GPU cost reduction."
@@ -26,7 +31,7 @@ const sections = [
     {
         id: "experience-bhanzu",
         title: "Experience: Senior Software Engineer at Bhanzu",
-        content: "Senior Software Engineer at Bhanzu (May 2023 - Present) in Bangalore, India. Developed AI Smart Tutor and AI Voice Automation Pipeline. Rewrote student dashboard using bulletproof-react architecture. Built real-time classroom platform using AWS IVS serving 5,000+ concurrent users with screen sharing, whiteboard, PIP, quizzes, breakout rooms. Winner of Bhanzu Hackathon for AI-based Stories and Highlights. Optimized company website Lighthouse score to ~95 desktop and ~85 mobile."
+        content: "Senior Software Engineer at Bhanzu (May 2023 - Present) in Bangalore, India. Developed AI Smart Tutor and AI Voice Automation Pipeline. Owns the Interactions Agent System, an agent box that plans, builds and tests interactive maths activities from one request. Rewrote student dashboard using bulletproof-react architecture. Built real-time classroom platform using AWS IVS serving 5,000+ concurrent users with screen sharing, whiteboard, PIP, quizzes, breakout rooms. Winner of Bhanzu Hackathon for AI-based Stories and Highlights. Optimized company website Lighthouse score to ~95 desktop and ~85 mobile."
     },
     {
         id: "experience-amex",
